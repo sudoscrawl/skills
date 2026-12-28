@@ -1,0 +1,10 @@
+{
+  "name": "scrawl",
+  "version": "0.1.0",
+  "description": "Personal skills for a clean git history and for understanding the code an agent writes.",
+  "author": { "name": "sudoscrawl", "url": "https://github.com/sudoscrawl" },
+  "homepage": "https://github.com/sudoscrawl/skills",
+  "repository": "https://github.com/sudoscrawl/skills",
+  "license": "MIT",
+  "keywords": ["git", "conventional-commits", "pull-requests", "learning", "explain"]
+}
