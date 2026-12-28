@@ -15,6 +15,7 @@ A set of [Claude Code](https://code.claude.com) skills, designed by me for my pe
 | --- | --- | --- |
 | `version-control` | automatically | A branch per feature, atomic conventional commits |
 | `writing` | automatically | Minimal Markdown and docs |
+| `zen` | automatically | Stays in the current project unless you name another |
 | `/scrawl:ideate` | when typed | Grills an idea down to its simplest, best version |
 | `/scrawl:spec` | when typed | Turns an idea into a one-page spec before any code |
 | `/scrawl:debug` | when typed | Finds and explains a bug's cause, then fixes it once you agree |
