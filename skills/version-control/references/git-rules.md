@@ -55,15 +55,16 @@ docs: fix typo in install steps
 feat(cli): add --json flag
 ```
 
-The first two are small and unrelated to the flag. If the flag is the task, they belong on their own branches unless the user prefers one.
+All three can sit on the flag's branch: the commits keep them separate.
 
 ## Branches
 
-- One branch per feature or fix, started from an up-to-date default branch.
+- One branch per feature, not per change, started from an up-to-date default branch.
+- Small standalone changes need no branch.
 - Keep branches short-lived. Long ones drift and conflict.
 - Bring a branch up to date by rebasing, but only before others use it. Rebasing rewrites commits, so pushed work needs a force push.
 
-*Why:* the default branch always works, and an unfinished idea never blocks an urgent fix.
+*Why:* an unfinished feature stays out of the default branch, so it never blocks an urgent fix.
 
 ## Sources
 

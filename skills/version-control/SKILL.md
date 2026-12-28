@@ -1,15 +1,15 @@
 ---
 name: version-control
-description: "Keeps local git history clean for any change to a git repository: a branch per feature or fix, and atomic conventional commits. Never pushes or opens pull requests by itself. Use it automatically, without being asked, BEFORE the first file edit of any task that adds, fixes, refactors or documents something in a git repo, even a one-line change, and whenever the user mentions a commit or branch. Not for read-only questions about code."
+description: "Keeps local git history clean for any change to a git repository: a branch per feature, and atomic conventional commits. Never pushes or opens pull requests by itself. Use it automatically, without being asked, BEFORE the first file edit of any task that adds, fixes, refactors or documents something in a git repo, even a one-line change, and whenever the user mentions a commit or branch. Not for read-only questions about code."
 ---
 
 # Version control
 
-Put each change on its own branch, in clean commits, without making the user drive git.
+Put each feature on its own branch, and each change in its own commit, without making the user drive git.
 
 The user installed this skill so that branching and committing happen without being asked each time. Treat that as their standing request. It gives way to anything more specific: if the user says not to commit, or a permission is refused, stop there and say what was left undone.
 
-**Stay local.** Never push, open a pull request, tag or release unless the user asks for it. A finished task ends with commits on a local branch.
+**Stay local.** Never push, open a pull request, tag or release unless the user asks for it. A finished task ends with local commits.
 
 **Always ask before:** merging, deleting a branch, discarding or stashing work, and rewriting pushed commits. Never skip hooks with `--no-verify`.
 
@@ -40,8 +40,12 @@ It does not cover untracked files, so if you must edit one of those, ask first.
 
 **Choose the branch:**
 
-- On a feature branch that this task continues: stay on it.
-- On the default branch, or on a branch about something else: create a new one.
+A branch holds a whole feature: every commit it takes, including its fixes, tests, docs and refactors. Do not make a branch for each change.
+
+- Starting a new feature, or a piece of work as big as one: create a branch.
+- Continuing a feature, or making a small change while on its branch: stay there, and give the change its own commit.
+- A small standalone change on the default branch, such as a typo or a quick fix: commit it there.
+- A small change requested together with a feature: put it on the feature's branch, as its own commit.
 - In a repo with no commits yet: make the first commit on the default branch, then branch.
 
 ```sh

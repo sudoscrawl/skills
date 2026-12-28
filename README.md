@@ -13,7 +13,7 @@ A set of [Claude Code](https://code.claude.com) skills, designed by me for my pe
 
 | Skill | Runs | Does |
 | --- | --- | --- |
-| `version-control` | automatically | A branch per change, atomic conventional commits |
+| `version-control` | automatically | A branch per feature, atomic conventional commits |
 | `writing` | automatically | Minimal Markdown and docs |
 | `/scrawl:ideate` | when typed | Grills an idea down to its simplest, best version |
 | `/scrawl:explain` | when typed | Explains code or an idea from first principles |
