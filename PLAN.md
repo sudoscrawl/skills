@@ -8,7 +8,7 @@
 - Claude picks up an automatic skill from its description, which can occasionally miss. If testing shows misses, I'll add a small startup hook that reminds it.
 - Skills work in any language: they read the repo's own setup (Makefile, `pyproject.toml`, CI) instead of assuming one.
 - Claude Code comes first. Instructions stay plain Markdown so Codex and others can be added later.
-- The plugin is named `scrawl`, so typed skills are `/scrawl:explain` and `/scrawl:quiz`.
+- The plugin is named `scrawl`, so typed skills look like `/scrawl:explain`.
 - This repo is both the plugin and its marketplace: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `skills/`.
 - To install: `/plugin marketplace add sudoscrawl/skills`, then `/plugin install scrawl@sudoscrawl`.
 
@@ -24,6 +24,7 @@
   - **Your turn:** asks you to explain it back in your own words, then re-explains only the parts that were shaky.
 - `/quiz`: asks you 3 to 5 questions about that change, one at a time, and explains what you missed.
 - `writing`: runs automatically for Markdown and docs. Says everything needed in as few words as possible.
+- `/ideate`: audits an idea the way Steve Jobs would, one hard question at a time. About the product and its experience, never the code.
 
 ## Git rules, taken from real projects
 - Use `type(scope): summary`, imperative, lowercase, no final period (Conventional Commits, Angular).
