@@ -16,6 +16,7 @@ A set of [Claude Code](https://code.claude.com) skills, designed by me for my pe
 | `version-control` | automatically | A branch per feature, atomic conventional commits |
 | `writing` | automatically | Minimal Markdown and docs |
 | `/scrawl:ideate` | when typed | Grills an idea down to its simplest, best version |
+| `/scrawl:spec` | when typed | Turns an idea into a one-page spec before any code |
 | `/scrawl:explain` | when typed | Explains code or an idea from first principles |
 | `/scrawl:quiz` | when typed | Tests whether you understood it |
 
