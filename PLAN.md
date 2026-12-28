@@ -4,7 +4,7 @@
 
 ## How it works
 - A skill is a folder with a `SKILL.md`: Markdown instructions Claude follows when the skill runs.
-- `version-control` runs **automatically** whenever Claude changes code in a git repo. Every other skill runs only when you type it (`disable-model-invocation: true`).
+- `version-control` runs **automatically** whenever Claude changes code in a git repo, and `writing` whenever it writes Markdown. Every other skill runs only when you type it (`disable-model-invocation: true`).
 - Claude picks up an automatic skill from its description, which can occasionally miss. If testing shows misses, I'll add a small startup hook that reminds it.
 - Skills work in any language: they read the repo's own setup (Makefile, `pyproject.toml`, CI) instead of assuming one.
 - Claude Code comes first. Instructions stay plain Markdown so Codex and others can be added later.
@@ -25,6 +25,7 @@
   - **Back to the code:** points to the key lines, says where the analogy stops being true, and covers what could break.
   - **Your turn:** asks you to explain it back in your own words, then re-explains only the parts that were shaky.
 - `/quiz`: asks you 3 to 5 questions about that change, one at a time, and explains what you missed.
+- `writing`: runs automatically for Markdown and docs. Says everything needed in as few words as possible.
 
 ## Git rules, taken from real projects
 - Use `type(scope): summary`, imperative, lowercase, no final period (Conventional Commits, Angular).
