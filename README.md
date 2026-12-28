@@ -9,6 +9,14 @@ A set of [Claude Code](https://code.claude.com) skills, designed by me for my pe
 /plugin install scrawl@sudoscrawl
 ```
 
+To update:
+
+```
+/plugin marketplace update sudoscrawl
+/plugin update scrawl@sudoscrawl
+/reload-plugins
+```
+
 ## Skills
 
 | Skill | Runs | Does |
