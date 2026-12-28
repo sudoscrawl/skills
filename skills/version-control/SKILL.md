@@ -1,15 +1,17 @@
 ---
 name: version-control
-description: "Runs the git flow for any change to a git repository: a branch per feature or fix, atomic conventional commits, pull requests and releases. Use it automatically, without being asked, BEFORE the first file edit of any task that adds, fixes, refactors or documents something in a git repo, even a one-line change, and whenever the user mentions a commit, branch, pull request, changelog, version, tag or release. Not for read-only questions about code."
+description: "Keeps local git history clean for any change to a git repository: a branch per feature or fix, and atomic conventional commits. Never pushes or opens pull requests by itself. Use it automatically, without being asked, BEFORE the first file edit of any task that adds, fixes, refactors or documents something in a git repo, even a one-line change, and whenever the user mentions a commit or branch. Not for read-only questions about code."
 ---
 
 # Version control
 
-Carry each change from a clean branch to an open pull request without making the user drive git.
+Put each change on its own branch, in clean commits, without making the user drive git.
 
-The user installed this skill so that branching, committing, pushing a feature branch and opening its pull request happen without being asked each time. Treat that as their standing request. It gives way to anything more specific: if the user says not to commit or push, or a permission is refused, stop there and say what was left undone.
+The user installed this skill so that branching and committing happen without being asked each time. Treat that as their standing request. It gives way to anything more specific: if the user says not to commit, or a permission is refused, stop there and say what was left undone.
 
-**Always ask before:** merging, force-pushing, deleting a branch, discarding or stashing work, rewriting pushed commits, pushing to the default branch, and pushing a tag or publishing a release. Never skip hooks with `--no-verify`.
+**Stay local.** Never push, open a pull request, tag or release unless the user asks for it. A finished task ends with commits on a local branch.
+
+**Always ask before:** merging, deleting a branch, discarding or stashing work, and rewriting pushed commits. Never skip hooks with `--no-verify`.
 
 Read [references/git-rules.md](references/git-rules.md) before the first commit of a session. It holds the message format, how to split commits, and the reason for each rule.
 
@@ -47,11 +49,11 @@ git fetch origin
 git switch --no-track -c feat/short-name origin/main
 ```
 
-Use the repo's real default branch (`git symbolic-ref --short refs/remotes/origin/HEAD`). Branch from the local default branch instead if there is no remote, the fetch fails, or the local one has commits the remote lacks; in that last case, tell the user, because the PR will include them. If git refuses to switch because of the user's changes, do not stash: branch from the current HEAD if it is the default branch, otherwise ask.
+Use the repo's real default branch (`git symbolic-ref --short refs/remotes/origin/HEAD`). Branch from the local default branch instead if there is no remote, the fetch fails, or the local one has commits the remote lacks; in that last case, tell the user, because the new branch will include them. If git refuses to switch because of the user's changes, do not stash: branch from the current HEAD if it is the default branch, otherwise ask.
 
 Name it `<type>/<two-to-four-words>`, with the same types as commits: `feat/csv-export`, `fix/week-rounding`.
 
-If the request holds several unrelated features, give each its own branch and PR, one after the other. If one needs another, branch from that one and say so in the PR.
+If the request holds several unrelated features, give each its own branch, one after the other. If one needs another, branch from that one and tell the user.
 
 ## 2. Commit as you go
 
@@ -76,37 +78,6 @@ If that fails because the edits overlap, ask. If the user already had changes st
 
 If you find a secret in the changes, do not commit it. Say where it is.
 
-## 3. Open the pull request
-
-When the whole task is finished and its checks pass:
-
-1. Run the full test suite once. If something fails, fix it. If it already failed before your change, say so in the PR. Do not open a PR for work you know is broken.
-2. Confirm the branch does one thing: `git log --oneline <default>..HEAD` and `git diff --stat <default>...HEAD`.
-3. If the default branch moved and this branch has not been pushed, rebase onto it. If it has been pushed, leave it and mention it, since a rebase would need a force push.
-4. `git push -u origin HEAD`.
-5. Look for an open PR first (`gh pr view`). If there is one, the push updated it; correct its description if needed. Otherwise use `gh pr create`, with the title in commit format.
-
-Follow the repo's PR template if there is one. Otherwise:
-
-```markdown
-## Why
-The problem, in a sentence or two.
-
-## What changed
-The approach, and anything a reviewer should look at closely.
-
-## How it was tested
-The commands that were actually run, and their results.
-```
-
-Suggest how to merge it: squash if it has one meaningful commit, a merge commit if it has several worth keeping. Leave the merging to the user.
-
-With no remote, stop after committing. If `gh` is missing or signed out, or the host is not GitHub, push and give the user the branch name. If the user cannot push to the remote, ask before forking.
-
-## 4. Release, only when asked
-
-Follow [references/release.md](references/release.md).
-
 ## Tell the user
 
-The user is learning git from this. When you finish, say what is on which branch, link the PR, and give a **one-line reason** for the rule that mattered most this time, such as: "Two commits, because the rename can now be reverted without losing the fix." Vary it, and skip rules they clearly know. Do not lecture.
+The user is learning git from this. When you finish, say what is on which branch and that it has not been pushed, and give a **one-line reason** for the rule that mattered most this time, such as: "Two commits, because the rename can now be reverted without losing the fix." Vary it, and skip rules they clearly know. Do not lecture.

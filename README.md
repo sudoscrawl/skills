@@ -13,15 +13,12 @@ A set of [Claude Code](https://code.claude.com) skills, designed by me for my pe
 
 | Skill | Runs | Does |
 | --- | --- | --- |
-| `version-control` | automatically | Branches, atomic commits, pull requests, releases |
+| `version-control` | automatically | A branch per change, atomic conventional commits |
 | `writing` | automatically | Minimal Markdown and docs |
 | `/scrawl:explain` | when typed | Explains code or an idea from first principles |
 | `/scrawl:quiz` | when typed | Tests whether you understood it |
 
-> [!IMPORTANT]
-> `version-control` pushes branches and opens pull requests without asking. It asks before anything hard to undo. To stop it, say "don't push", or write that in the repo's `CLAUDE.md`.
-
-Pull requests need the [GitHub CLI](https://cli.github.com), signed in. The git rules and their sources are in [git-rules.md](skills/version-control/references/git-rules.md).
+`version-control` commits without asking, but never pushes unless told to. The git rules and their sources are in [git-rules.md](skills/version-control/references/git-rules.md).
 
 ## Change
 
