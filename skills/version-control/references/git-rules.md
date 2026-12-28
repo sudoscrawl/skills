@@ -55,7 +55,7 @@ docs: fix typo in install steps
 feat(cli): add --json flag
 ```
 
-The first two are small and unrelated to the flag. If the flag is the task, they belong on their own branches unless the user prefers one PR.
+The first two are small and unrelated to the flag. If the flag is the task, they belong on their own branches unless the user prefers one.
 
 ## Branches
 
@@ -65,22 +65,13 @@ The first two are small and unrelated to the flag. If the flag is the task, they
 
 *Why:* the default branch always works, and an unfinished idea never blocks an urgent fix.
 
-## Pull requests
-
-- One self-contained change per PR. About 100 changed lines is comfortable to review and 1,000 is usually too many.
-- Put a large refactor in its own PR, before the feature that needs it.
-- Squash a PR with one meaningful commit. Use a merge commit when it has several worth keeping.
-
-*Why:* small PRs get read properly, so bugs are found sooner.
-
 ## Sources
 
 - [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/): message format, breaking changes
 - [Angular commit guidelines](https://github.com/angular/angular/blob/main/contributing-docs/commit-message-guidelines.md): types, summary style
 - [Linux: submitting patches](https://github.com/torvalds/linux/blob/master/Documentation/process/submitting-patches.rst): one logical change, bisectable series
 - [Git: SubmittingPatches](https://github.com/git/git/blob/master/Documentation/SubmittingPatches): separate commits, imperative mood
-- [Neovim: CONTRIBUTING](https://github.com/neovim/neovim/blob/master/CONTRIBUTING.md): problem and solution bodies, feature branches, when to squash
-- [Google: small CLs](https://github.com/google/eng-practices/blob/master/review/developer/small-cls.md): PR size, separate refactors, tests with code
-- [uv: CONTRIBUTING](https://github.com/astral-sh/uv/blob/main/CONTRIBUTING.md): releases prepared through a pull request
+- [Neovim: CONTRIBUTING](https://github.com/neovim/neovim/blob/master/CONTRIBUTING.md): problem and solution bodies, feature branches
+- [Google: small CLs](https://github.com/google/eng-practices/blob/master/review/developer/small-cls.md): separate refactors, tests with code
 
 The branch naming pattern, the `chore` type and the summary length are common conventions rather than rules from these guides.
