@@ -1,10 +1,10 @@
 {
   "name": "scrawl",
-  "version": "0.1.0",
-  "description": "Personal skills for a clean git history and for understanding the code an agent writes.",
+  "version": "0.2.0",
+  "description": "A set of skills designed by me for my personal software engineering environment. Very opinionated.",
   "author": { "name": "sudoscrawl", "url": "https://github.com/sudoscrawl" },
   "homepage": "https://github.com/sudoscrawl/skills",
   "repository": "https://github.com/sudoscrawl/skills",
   "license": "MIT",
-  "keywords": ["git", "conventional-commits", "pull-requests", "learning", "explain"]
+  "keywords": ["git", "conventional-commits", "pull-requests", "learning", "explain", "writing"]
 }

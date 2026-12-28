@@ -6,7 +6,7 @@
     {
       "name": "scrawl",
       "source": "./",
-      "description": "Personal skills for a clean git history and for understanding the code an agent writes."
+      "description": "A set of skills designed by me for my personal software engineering environment. Very opinionated."
     }
   ]
 }
