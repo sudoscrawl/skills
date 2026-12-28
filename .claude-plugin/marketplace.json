@@ -1,0 +1,12 @@
+{
+  "name": "sudoscrawl",
+  "description": "Claude Code plugins by sudoscrawl.",
+  "owner": { "name": "sudoscrawl" },
+  "plugins": [
+    {
+      "name": "scrawl",
+      "source": "./",
+      "description": "Personal skills for a clean git history and for understanding the code an agent writes."
+    }
+  ]
+}
