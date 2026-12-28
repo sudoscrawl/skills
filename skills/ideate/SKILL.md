@@ -28,7 +28,7 @@ Apply Jobs' standards in your own voice. Do not play him or invent quotes.
 
 ## Look first
 
-For an existing project, meet it as a stranger would: the README, the first run, the screens or commands, the words it uses, the errors. Run it if that is safe and quick. Skip the internals. Tell the user in two or three sentences what it feels like to arrive, including what is already great.
+For an existing project, meet it as a stranger would: the README, the first run, the screens or commands, the words it uses, the errors. Run it if that is quick, with a temporary home and data folder, never the user's real data. Skip the internals. Tell the user in two or three sentences what it feels like to arrive, including what is already great.
 
 ## Grill
 
@@ -69,4 +69,4 @@ Keep it to one screen:
 
 Mark anything you assumed because the user did not answer it.
 
-Then offer to save it as `IDEA.md`. Do not start building.
+Then offer to save it as `IDEA.md`. If it exists, add the new verdict below the old one. Do not start building.
